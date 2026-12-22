@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pip playground</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="playground.css">
+</head>
+<body>
+<main>
+  <section class="stage" aria-label="Mascot">
+    <div id="mascot"></div>
+    <p id="status" role="status"></p>
+  </section>
+
+  <div class="controls">
+    <header>
+      <h1>Pip playground</h1>
+      <p id="motion-note" hidden>Your device asks for reduced motion, so actions show as a pulse of the light.</p>
+    </header>
+    <section>
+      <h2>State</h2>
+      <div class="row" id="states"></div>
+      <button type="button" class="wide" id="cycle">Run the full cycle</button>
+    </section>
+    <section>
+      <h2>Expression</h2>
+      <div class="faces" id="expressions"></div>
+    </section>
+    <section>
+      <h2>Outfit</h2>
+      <div class="row" id="outfits"></div>
+    </section>
+    <section>
+      <h2>Action</h2>
+      <div class="row" id="actions"></div>
+    </section>
+    <section>
+      <h2><label for="n">Head shape</label> <output id="n-value" for="n"></output></h2>
+      <input type="range" id="n" min="2" max="8" step="0.1" aria-describedby="n-hint">
+      <p class="hint" id="n-hint">The superellipse exponent, n. Low is round, high is boxy.</p>
+    </section>
+  </div>
+</main>
+<script type="module" src="playground.js"></script>
+</body>
+</html>

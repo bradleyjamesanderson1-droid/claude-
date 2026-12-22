@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pip</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; height: 100vh; height: 100dvh; padding: 8px 12px 14px; overflow: hidden;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: #edf3f3; color: #1b2a33;
+    font: 15px/1.3 ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif;
+  }
+  #mascot { flex: 0 1 380px; min-height: 0; width: 100%; max-width: 320px; }
+  p { margin: 4px 0 0; text-align: center; }
+  body.offline #mascot { opacity: .5; }
+</style>
+</head>
+<body>
+<div id="mascot"></div>
+<p id="status" role="status">Connecting</p>
+<script type="module">
+  import { Mascot, STATES, OUTFITS } from '../mascot/mascot.js';
+
+  const wanted = new URLSearchParams(location.search).get('outfit');
+  const pip = new Mascot(document.getElementById('mascot'), { outfit: Object.hasOwn(OUTFITS, wanted ?? '') ? wanted : 'none' });
+  const status = document.getElementById('status');
+  const TEXT = { idle: 'Ready', thinking: 'Thinking', working: 'Working', done: 'Done', error: 'A tool failed' };
+
+  let online = null;
+  const show = () => {
+    document.body.classList.toggle('offline', online === false);
+    status.textContent = online === null ? 'Connecting' : online ? TEXT[pip.state] : 'Server is off. Reconnecting';
+  };
+  pip.addEventListener('change', show);
+
+  const events = new EventSource('/events');
+  events.onopen = () => { online = true; show(); };
+  events.onerror = () => { online = false; pip.setState('idle'); show(); };
+  events.onmessage = ({ data }) => { if (Object.hasOwn(STATES, data)) pip.setState(data); };
+</script>
+</body>
+</html>
