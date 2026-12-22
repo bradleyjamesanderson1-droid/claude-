@@ -67,7 +67,23 @@ server; cloud sessions can't reach it.
 - **Limit:** pressing Esc doesn't fire `Stop`, so Pip keeps its last state until your next prompt, or for
   10 minutes.
 
-### Remove the hooks
+## Claude desktop app (plugin)
+
+`plugin/` holds the same four hooks as a plugin, for tasks and chats in the desktop app. It uses `curl`,
+so the app doesn't need to find Node, and sends the same single word to your own computer.
+
+1. Make the upload file: `cd pip/plugin && zip -r ../pip-companion.zip .claude-plugin hooks`
+2. In the Claude app, open **Plugins**, choose **Add** then **Upload plugin**, and pick the zip.
+3. Start the Pip server, then start a new task.
+
+Anthropic's docs say plugin hooks load in Cowork tasks, but are ignored in ordinary chats unless your
+account has the unified Claude experience. They can't reach Pip from the web, the phone apps, cloud
+tasks or Claude Duet. Uploaded plugins can also sync to Claude Code and cover all your projects there.
+Having both the plugin and the project hooks on is fine: the server ignores quick repeats.
+
+To remove it, open the plugin in the Claude app and choose **Remove** from its menu.
+
+## Remove the project hooks
 
 Delete the four entries that mention `pip/companion/send-state.mjs` from `.claude/settings.json`. If
 nothing else is in that file, delete the file. Your global settings were never changed.

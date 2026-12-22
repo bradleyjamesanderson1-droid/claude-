@@ -1,0 +1,5 @@
+{
+  "name": "pip-companion",
+  "version": "1.0.0",
+  "description": "Pip, a small robot on your screen, reacts while Claude works. Sends one word (thinking, working, error or done) to a server on your own computer, and nothing else."
+}

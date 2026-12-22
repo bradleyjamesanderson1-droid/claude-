@@ -13,6 +13,7 @@ const STATES = new Set(['idle', 'thinking', 'working', 'done', 'error']);
 const DONE_MS = 4000; // done goes back to idle
 const STALE_MS = 10 * 60 * 1000; // nothing heard for this long (e.g. the session was closed)
 const ERROR_HOLD_MS = 400; // a "working" that overlaps an error arrived late or belongs to a parallel tool
+const REPEAT_MS = 1000; // the same state again, e.g. from both the project hooks and the plugin
 const PUBLIC = ['companion', 'playground', 'mascot'];
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8' };
 
@@ -28,6 +29,7 @@ export function createCompanionServer() {
 
   function setState(next) {
     if (next === 'working' && state === 'error' && Date.now() - changedAt < ERROR_HOLD_MS) return;
+    if (next === state && Date.now() - changedAt < REPEAT_MS) return;
     state = next;
     changedAt = Date.now();
     clearTimeout(fallback);

@@ -1,0 +1,52 @@
+{
+  "description": "Tell the Pip companion what Claude is doing",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "curl -s -m 0.5 --noproxy '*' -X POST \"http://127.0.0.1:${PIP_PORT:-4747}/state/thinking\" >/dev/null 2>&1 || true",
+            "async": true,
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "curl -s -m 0.5 --noproxy '*' -X POST \"http://127.0.0.1:${PIP_PORT:-4747}/state/working\" >/dev/null 2>&1 || true",
+            "async": true,
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "curl -s -m 0.5 --noproxy '*' -X POST \"http://127.0.0.1:${PIP_PORT:-4747}/state/error\" >/dev/null 2>&1 || true",
+            "async": true,
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "curl -s -m 0.5 --noproxy '*' -X POST \"http://127.0.0.1:${PIP_PORT:-4747}/state/done\" >/dev/null 2>&1 || true",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
