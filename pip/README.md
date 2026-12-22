@@ -48,8 +48,8 @@ Expressions with closed or symbol eyes (such as happy, error and done) don't bli
 
 ## Claude Code hooks
 
-`companion/hooks.json` holds the hooks. To turn them on, merge its `hooks` block into
-`.claude/settings.json` at the root of this repository. Run Claude Code on the same computer as the
+The hooks are on for this project, in `.claude/settings.json` at the root of this repository.
+`companion/hooks.json` is a spare copy. Run Claude Code on the same computer as the
 server; cloud sessions can't reach it.
 
 | Claude Code event | State |
